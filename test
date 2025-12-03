@@ -1,0 +1,49 @@
+ ./run_notes_tests
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from NoteTest
+[ RUN      ] NoteTest.FindBySurnameFound
+[       OK ] NoteTest.FindBySurnameFound (0 ms)
+[ RUN      ] NoteTest.FindBySurnameNotFound
+[       OK ] NoteTest.FindBySurnameNotFound (0 ms)
+[ RUN      ] NoteTest.SortByPhoneTest
+[       OK ] NoteTest.SortByPhoneTest (0 ms)
+[----------] 3 tests from NoteTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 3 tests.
+admin@MacBook-Air-admin-2 proof11 % cat test_notes.cpp
+
+#include "lab11_3.h"
+#include <gtest/gtest.h>
+
+TEST(NoteTest, FindBySurnameFound) {
+  Note arr[2] = {{"Ivanov", "Ivan", "123", {1, 1, 2000}},
+                 {"Petrov", "Petr", "456", {2, 2, 2001}}};
+  int idx = findBySurname(arr, 2, "Petrov");
+  EXPECT_EQ(idx, 1);
+}
+
+TEST(NoteTest, FindBySurnameNotFound) {
+  Note arr[2] = {{"Ivanov", "Ivan", "123", {1, 1, 2000}},
+                 {"Petrov", "Petr", "456", {2, 2, 2001}}};
+  int idx = findBySurname(arr, 2, "Sidorov");
+  EXPECT_EQ(idx, -1);
+}
+
+TEST(NoteTest, SortByPhoneTest) {
+  Note arr[3] = {{"Ivanov", "Ivan", "555", {1, 1, 2000}},
+                 {"Petrov", "Petr", "123", {2, 2, 2001}},
+                 {"Sidorov", "Sidr", "999", {3, 3, 2002}}};
+  sortByPhone(arr, 3);
+  EXPECT_EQ(arr[0].phone, "123");
+  EXPECT_EQ(arr[1].phone, "555");
+  EXPECT_EQ(arr[2].phone, "999");
+}
+
+int main(int argc, char **argv) {
+  ::testing::InitGoogleTest(&argc, argv);
+  return RUN_ALL_TESTS();
+}
+admin@MacBook-Air-admin-2 proof11 % 
